@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -78,8 +76,45 @@
 
     /* Hero Section */
     .grocery-hero {
-      padding-top: 16px;
+      padding-top: 14px;
       text-align: center;
+    }
+
+    /* Subtle Availability Scarcity Bar */
+    .status-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #FDF6E9;
+      border: 1px solid #F0DEC0;
+      color: #7C581D;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 13px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2D6A4F;
+      box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.18);
+      flex-shrink: 0;
+    }
+
+    #remaining-count {
+      display: inline-block;
+      font-weight: 800;
+      color: #5E4112;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #remaining-count.count-bump {
+      opacity: 0.35;
+      transform: translateY(-2px);
     }
 
     .reward-art-link {
@@ -88,74 +123,113 @@
       color: inherit;
     }
 
-    .reward-art {
+    /* Digital Gift Card Mockup */
+    .gift-card-mockup {
       position: relative;
-      max-width: 600px;
-      height: 220px;
+      max-width: 440px;
       margin: 0 auto;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 22px -4px rgba(27, 67, 50, 0.14);
-      border: 1px solid #E2DBD0;
-      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 55%, #9C7432 100%);
-    }
-
-    .reward-art img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .reward-amount {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 12px;
-      padding: 8px 14px;
+      border-radius: 20px;
+      padding: 20px 22px;
       text-align: left;
-      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.16);
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #163729 0%, #1F4E3A 52%, #2B6249 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 28px -8px rgba(27, 67, 50, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      overflow: hidden;
     }
 
-    .reward-amount span {
-      display: block;
-      font-size: 0.62rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #9C7432;
+    .gift-card-mockup::before {
+      content: "";
+      position: absolute;
+      top: -55px;
+      right: -45px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 106, 0.24) 0%, rgba(212, 175, 106, 0) 70%);
+      pointer-events: none;
     }
 
-    .reward-amount strong {
-      display: block;
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #1B4332;
-      line-height: 1.05;
-      margin-top: 1px;
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
     }
 
-    .reward-amount small {
+    .card-brand {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.18rem;
+      letter-spacing: 0.04em;
+      color: #FAF7F2;
+    }
+
+    .card-mid {
+      margin-top: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-balance-label {
       display: block;
       font-size: 0.65rem;
-      color: #586B62;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #C7D9D0;
+    }
+
+    .card-balance-amount {
+      display: block;
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .card-chip {
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #E8C988 0%, #B88B3E 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      opacity: 0.92;
+    }
+
+    .card-bottom {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #D9E8E0;
     }
 
     .reward-tap-badge {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: #1B4332;
-      color: #FFFFFF;
-      font-size: 0.75rem;
+      background: #FFFFFF;
+      color: #1B4332;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
     }
 
     .hero-copy h1 {
@@ -274,15 +348,16 @@
 
     .claim-body strong {
       display: block;
-      font-size: 0.875rem;
+      font-size: 0.86rem;
       color: #142A20;
+      line-height: 1.35;
     }
 
     .claim-body span {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #586B62;
       margin-top: 2px;
     }
@@ -307,7 +382,7 @@
       justify-content: space-between;
       border-bottom: 1px solid #F0EBE1;
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .steps-header h2 {
@@ -328,6 +403,45 @@
       color: #9C7432;
       border: 1px solid #F3E2C3;
       padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    /* Progress Bar */
+    .steps-progress {
+      background: #FAF7F2;
+      border: 1px solid #EFEAE0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+
+    .steps-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #142A20;
+      margin-bottom: 6px;
+    }
+
+    .steps-progress-meta span:last-child {
+      color: #9C7432;
+      font-weight: 800;
+    }
+
+    .steps-progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E9F2ED;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .steps-progress-fill {
+      width: 25%;
+      height: 100%;
+      background: linear-gradient(90deg, #1B4332 0%, #2D6A4F 100%);
       border-radius: 9999px;
     }
 
@@ -377,6 +491,23 @@
       color: #586B62;
       margin-top: 2px;
       line-height: 1.4;
+    }
+
+    .step-tip {
+      margin-top: 8px;
+      background: #FDF6E9;
+      border: 1px solid #F3E2C3;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #7C581D;
+      line-height: 1.38;
+    }
+
+    .step-tip strong {
+      font-weight: 800;
+      color: #5E4112;
     }
 
     /* FAQs */
@@ -480,8 +611,11 @@
     }
 
     @media (max-width: 640px) {
-      .reward-art {
-        height: 175px;
+      .gift-card-mockup {
+        padding: 18px;
+      }
+      .card-balance-amount {
+        font-size: 2.05rem;
       }
       .hero-copy h1 {
         font-size: 1.7rem;
@@ -501,13 +635,13 @@
   <!-- Header -->
   <header class="site-header">
     <div class="page-width header-inner">
-      <a class="wordmark" href="https://rewardsblitz.com/o/153/912896">
+      <a class="wordmark" href="https://blitzrewarded.com/o/153/912896">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
         </svg>
         <span>BookClaim</span>
       </a>
-      <a class="header-pill" href="https://rewardsblitz.com/o/153/912896">$750 Barnes &amp; Noble</a>
+      <a class="header-pill" href="https://blitzrewarded.com/o/153/912896">$750 Barnes &amp; Noble</a>
     </div>
   </header>
 
@@ -515,15 +649,37 @@
     <!-- Hero Section -->
     <section class="grocery-hero">
       <div class="page-width">
-        <a href="https://rewardsblitz.com/o/153/912896" class="reward-art-link">
-          <div class="reward-art">
-            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80" alt="" onerror="this.style.display='none'">
-            <div class="reward-amount">
-              <span>Barnes &amp; Noble</span>
-              <strong>$750</strong>
-              <small>Reward Opportunity</small>
+        <!-- Subtle Availability Scarcity -->
+        <div class="status-bar" aria-live="polite">
+          <span class="status-dot"></span>
+          <span>Status: Open • <span id="remaining-count">7</span> rewards remaining in today's batch</span>
+        </div>
+
+        <!-- Styled Digital Gift Card Mockup -->
+        <a href="https://blitzrewarded.com/o/153/912896" class="reward-art-link">
+          <div class="gift-card-mockup">
+            <div class="card-top">
+              <span class="card-brand">BARNES &amp; NOBLE</span>
             </div>
-            <div class="reward-tap-badge">Tap to Start →</div>
+
+            <div class="card-mid">
+              <div>
+                <span class="card-balance-label">Digital Reward Balance</span>
+                <strong class="card-balance-amount">$750.00</strong>
+              </div>
+              <div class="card-chip" aria-hidden="true"></div>
+            </div>
+
+            <div class="card-bottom">
+              <span class="card-verified">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                Verified Digital Gift Balance
+              </span>
+              <span class="reward-tap-badge">Tap to Claim →</span>
+            </div>
           </div>
         </a>
       </div>
@@ -535,17 +691,17 @@
 
       <!-- Above-the-Fold Primary CTA -->
       <div class="campaign-width entry-section">
-        <a href="https://rewardsblitz.com/o/153/912896" class="entry-button">
+        <a href="https://blitzrewarded.com/o/153/912896" class="entry-button">
           Continue to Claim $750 →
         </a>
-        <p>Takes less than 2 minutes • U.S. residents 18+</p>
+        <p>Free to enter • U.S. residents 18+ • Instant email confirmation</p>
       </div>
     </section>
 
     <div class="campaign-width campaign-content">
       <!-- Live Claims Ticker -->
       <section class="claim-ticker" aria-label="Recent reward claims">
-        <a href="https://rewardsblitz.com/o/153/912896" class="claim-card-link">
+        <a href="https://blitzrewarded.com/o/153/912896" class="claim-card-link">
           <div class="claim-card" id="claim-card">
             <span class="claim-avatar" id="ticker-avatar">EM<span class="claim-badge">
                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
@@ -554,8 +710,8 @@
               </span>
             </span>
             <div class="claim-body">
-              <strong id="ticker-title">Emily M. claimed a $750 reward</strong>
-              <span id="ticker-meta">Austin, TX • <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="claim-verified-icon"><path d="M20 6 9 17l-5-5"></path></svg> Verified</span>
+              <strong id="ticker-title">Emily M. completed 4 deals &amp; claimed $750</strong>
+              <span id="ticker-meta">Austin, TX • 3 mins ago • <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="claim-verified-icon"><path d="M20 6 9 17l-5-5"></path></svg> Verified</span>
             </div>
           </div>
         </a>
@@ -571,6 +727,16 @@
             How it works
           </h2>
           <span>3 Easy Steps</span>
+        </div>
+
+        <div class="steps-progress" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" aria-label="Reward claim progress: just started">
+          <div class="steps-progress-meta">
+            <span>You just started the process</span>
+            <span>Step 1 of 3</span>
+          </div>
+          <div class="steps-progress-track">
+            <div class="steps-progress-fill"></div>
+          </div>
         </div>
 
         <ol>
@@ -597,8 +763,11 @@
             </span>
             <div>
               <span class="step-label">Step 2</span>
-              <h3>Complete partner deals</h3>
-              <p>Explore featured apps, trials, and partner offers to unlock your reward tier</p>
+              <h3>Complete 3–4 partner deals</h3>
+              <p>Complete 3–4 featured apps, trials, and partner offers to unlock your reward tier</p>
+              <div class="step-tip">
+                <strong>Tip:</strong> Free app downloads and 7-day trials count toward your 3–4 deals.
+              </div>
             </div>
           </li>
 
@@ -623,10 +792,10 @@
 
       <!-- Secondary Entry CTA -->
       <div class="entry-section">
-        <a href="https://rewardsblitz.com/o/153/912896" class="entry-button">
+        <a href="https://blitzrewarded.com/o/153/912896" class="entry-button">
           Continue to Claim $750 →
         </a>
-        <p>Instant access • Qualifying deals required (18+)</p>
+        <p>Free to enter • U.S. residents 18+ • Qualifying deals required</p>
       </div>
 
       <!-- FAQ Section -->
@@ -684,7 +853,7 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="campaign-width">
-        <a class="wordmark" href="https://rewardsblitz.com/o/153/912896">BookClaim</a>
+        <a class="wordmark" href="https://blitzrewarded.com/o/153/912896">BookClaim</a>
         <p class="footer-disclosure">
           Eligibility and program requirements apply. Reward availability, value, and format are subject to the sponsor’s current terms. Purchases or subscriptions may be required to complete qualifying deals. This independent promotional page is not affiliated with or endorsed by Barnes &amp; Noble.
         </p>
@@ -694,21 +863,63 @@
 
     <!-- Mobile Sticky Entry Button -->
     <div class="mobile-entry">
-      <a href="https://rewardsblitz.com/o/153/912896" class="entry-button">
+      <a href="https://blitzrewarded.com/o/153/912896" class="entry-button">
         Continue to Claim $750 →
       </a>
     </div>
   </main>
 
-  <!-- Live Claims Rotation Script -->
+  <!-- Live Claims & Dynamic Scarcity Script -->
   <script>
     (function () {
+      /* Realistic Batch Scarcity Counter */
+      const countEl = document.getElementById("remaining-count");
+      const storageKey = "bc_bn_batch_remaining";
+      let remaining = null;
+
+      try {
+        const saved = sessionStorage.getItem(storageKey);
+        if (saved && !isNaN(parseInt(saved, 10))) {
+          remaining = parseInt(saved, 10);
+        }
+      } catch (e) {}
+
+      if (remaining === null) {
+        // Start with a natural random number between 6 and 11
+        remaining = Math.floor(Math.random() * 6) + 6;
+        try { sessionStorage.setItem(storageKey, String(remaining)); } catch (e) {}
+      }
+
+      if (countEl) {
+        countEl.textContent = remaining;
+
+        function scheduleNextDrop() {
+          // Random delay between 14s and 28s so it feels organic, not robotic
+          const delay = Math.floor(Math.random() * 14000) + 14000;
+          setTimeout(() => {
+            if (remaining > 2) {
+              remaining -= 1;
+              try { sessionStorage.setItem(storageKey, String(remaining)); } catch (e) {}
+              countEl.classList.add("count-bump");
+              setTimeout(() => {
+                countEl.textContent = remaining;
+                countEl.classList.remove("count-bump");
+              }, 220);
+              scheduleNextDrop();
+            }
+          }, delay);
+        }
+
+        scheduleNextDrop();
+      }
+
+      /* Live Claims Rotation */
       const claims = [
-        { name: "Emily M.", amount: "$750", city: "Austin, TX", initials: "EM" },
-        { name: "Hannah R.", amount: "$750", city: "Denver, CO", initials: "HR" },
-        { name: "Rachel S.", amount: "$750", city: "Seattle, WA", initials: "RS" },
-        { name: "Lauren K.", amount: "$750", city: "Boston, MA", initials: "LK" },
-        { name: "Megan T.", amount: "$750", city: "Raleigh, NC", initials: "MT" }
+        { name: "Emily M.", action: "completed 4 deals & claimed $750", city: "Austin, TX", time: "3 mins ago", initials: "EM" },
+        { name: "Hannah R.", action: "redeemed a $750 book reward", city: "Denver, CO", time: "7 mins ago", initials: "HR" },
+        { name: "Rachel S.", action: "completed 3 deals & claimed $750", city: "Seattle, WA", time: "11 mins ago", initials: "RS" },
+        { name: "Lauren K.", action: "claimed a $750 reward balance", city: "Boston, MA", time: "16 mins ago", initials: "LK" },
+        { name: "Megan T.", action: "completed 4 deals & redeemed $750", city: "Raleigh, NC", time: "22 mins ago", initials: "MT" }
       ];
 
       let currentIndex = 0;
@@ -727,8 +938,8 @@
           const claim = claims[currentIndex];
 
           avatar.childNodes[0].nodeValue = claim.initials;
-          title.textContent = `${claim.name} claimed a ${claim.amount} reward`;
-          meta.innerHTML = `${claim.city} • <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="claim-verified-icon"><path d="M20 6 9 17l-5-5"></path></svg> Verified`;
+          title.textContent = `${claim.name} ${claim.action}`;
+          meta.innerHTML = `${claim.city} • ${claim.time} • <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="claim-verified-icon"><path d="M20 6 9 17l-5-5"></path></svg> Verified`;
 
           card.classList.remove("fade-out");
         }, 350);
